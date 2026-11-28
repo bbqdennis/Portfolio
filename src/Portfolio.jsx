@@ -25,8 +25,6 @@ const SKILLS = {
 }
 
 const PROJECTS = [
-  { title: 'Manchester City — Procedural St Peter\'s Square (Three.js World Demo)', href: 'https://manchestercity.createwithheart.co.uk', description: 'Real-time procedural 3D recreation of Manchester\'s St Peter\'s Square built entirely in code with Three.js. Features a Metrolink tram stop with running trams, buses, cars and taxis obeying traffic lights, scheduled pedestrians who ride trams and buses, pigeons, a 24-hour day/night cycle with automatic weather, walk and orbit camera modes, and iPhone support.', tags: ['Three.js', 'WebGL', 'Next.js', 'Procedural Generation', 'Simulation', '3D'], icon: <Boxes className='h-5 w-5' /> },
-  { title: 'Machinami — Procedural Japanese Street (Three.js World Demo)', href: 'https://japanstreet.createwithheart.co.uk/', description: 'Real-time procedural 3D Japanese street block built with Three.js. Seed-based generation of houses, shops and alleys, a day/dusk/night clock with time-scale playback, dynamic weather, ambient wildlife (sparrows, stray cats and dogs), clickable residents and shops, a nightly shrine festival, quality presets and EN/中文/日本語 UI.', tags: ['Three.js', 'WebGL', 'Procedural Generation', 'Simulation', '3D'], icon: <Boxes className='h-5 w-5' /> },
   { title: 'VideoNest — Your Personal Video Hub (iOS App)', href: 'https://videonest.createwithheart.co.uk/', description: 'iPhone and iPad app with a built-in browser that detects playable videos on sites you choose, organises them into groups and folders, resumes playback, keeps watch history and casts to DLNA / AirPlay devices. Supports HLS, MP4, MOV, MPEG-DASH and WebM; library stays on-device with no account required.', tags: ['iOS', 'SwiftUI', 'AVFoundation', 'HLS', 'DLNA', 'AirPlay'], icon: <Smartphone className='h-5 w-5' /> },
   { title: 'Pac-Man Arcade Tribute — Modular Canvas Game', href: 'https://pac-man-nu.vercel.app', description: 'Browser-based Pac-Man recreation built with vanilla JavaScript and HTML5 Canvas. Implements tile-based movement, pellet/power-pellet scoring, ghost state machine AI, fruit spawning, level/life progression, and deterministic simulation hooks for repeatable debugging and QA.', tags: ['JavaScript (ES Modules)', 'HTML5', 'Canvas', 'Game Development'], icon: <Play className='h-5 w-5' /> },
   { title: 'CustomRAG Text Search API — Deterministic Retrieval + Grounded Answering', href: 'https://github.com/bbqdennis/python-fastapi-customrag', description: 'FastAPI service that ingests files into MongoDB Atlas and returns deterministic, auditable search results. LLM answering is constrained to retrieved snippets to reduce hallucinations.', tags: ['Python', 'FastAPI', 'MongoDB Atlas', 'RAG', 'Information Retrieval', 'LLM'], icon: <Database className='h-5 w-5' /> },
@@ -35,6 +33,51 @@ const PROJECTS = [
   { title: 'Tarot insights — Ask your question with Tarot Master', href: 'https://tarot-insight-eta.vercel.app', description: 'Generative AI web application demonstrating structured prompt design, controlled outputs, and decision-style responses via a clean UI.', tags: ['Next.js', 'Vercel', 'AI', 'UX'], icon: <Sparkles className='h-5 w-5' /> },
   { title: 'Mum All Known — Knowledge for the mum about the baby birth', href: 'https://mumallknown.netlify.app', description: 'Curated knowledge base for mums, focused on pregnancy and baby birth topics.', tags: ['Content', 'Search', 'Healthcare'], icon: <Database className='h-5 w-5' /> },
   { title: 'MSN Chat Viewer — View your MSN chat history', href: 'https://friendschatbot.netlify.app', description: 'Nostalgic utility to parse and browse old MSN chat logs right in the browser.', tags: ['Netlify', 'Parser', 'Frontend'], icon: <Terminal className='h-5 w-5' /> },
+]
+
+const THREE_D_PROJECTS = [
+  {
+    title: 'Manchester City',
+    href: 'https://manchestercity.createwithheart.co.uk',
+    description: 'Explore a procedural recreation of St Peter’s Square in Manchester, with Metrolink trams, moving traffic and a day–night cycle.',
+    tags: ['Three.js', 'Procedural Generation', 'Urban Simulation'],
+  },
+  {
+    title: 'Japan Street',
+    href: 'https://japanstreet.createwithheart.co.uk',
+    description: 'Wander through a procedurally generated Japanese neighbourhood with narrow lanes, local shops and a nightly shrine festival.',
+    tags: ['Three.js', 'Procedural Generation', 'World Simulation'],
+  },
+  {
+    title: 'Starry Shibuya',
+    href: 'https://starryshibuya.createwithheart.co.uk',
+    description: 'Walk through Shibuya Crossing at night, reimagined in Van Gogh-inspired oil brushstrokes.',
+    tags: ['Three.js', 'Stylised Rendering', 'Procedural Materials'],
+  },
+  {
+    title: 'Tree of Longing',
+    href: 'https://treeoflonging.createwithheart.co.uk',
+    description: 'Explore a dreamlike garden centred on an ancient tree hung with wind chimes.',
+    tags: ['Three.js', 'Environment Art', 'Lighting'],
+  },
+  {
+    title: 'Storybook World',
+    href: 'https://storybookworld.createwithheart.co.uk',
+    description: 'Walk through a fairy-tale village and an enchanted forest rendered in a picture-book style.',
+    tags: ['Three.js', 'Procedural Generation', 'Stylised Rendering'],
+  },
+  {
+    title: 'Village In Ink',
+    href: 'https://villageinink.createwithheart.co.uk',
+    description: 'Step inside a Northern Song market village rendered as a living Chinese ink-wash painting.',
+    tags: ['Three.js', 'Stylised Rendering', 'Procedural Materials'],
+  },
+  {
+    title: 'PressLogic Office',
+    href: 'https://presslogicoffice.createwithheart.co.uk',
+    description: 'Walk through a procedural reconstruction of the PressLogic office built from reference photos and a floor-plan sketch.',
+    tags: ['Three.js', 'Procedural Modelling', 'Interior Reconstruction'],
+  },
 ]
 
 const GPTS = [
@@ -78,6 +121,57 @@ const Section = ({ id, title, icon, children, description }) => (
 const Pill = ({ children }) => (
   <span className='inline-flex items-center rounded-full bg-muted px-3 py-1 text-sm font-medium'>{children}</span>
 )
+
+function ProjectGrid({ projects, onNavigate }) {
+  return (
+    <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-6'>
+      {projects.map(({ title, href, description, tags, icon = <Boxes className='h-5 w-5' />, demoVideoHref }) => {
+        const isInternal = href.startsWith('/')
+
+        return (
+          <motion.div key={title} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
+            <div className='h-full rounded-3xl border bg-white hover:shadow-lg transition-shadow'>
+              <div className='p-5 border-b'>
+                <div className='flex items-center gap-2 text-lg font-semibold'>{icon}<span>{title}</span></div>
+                <div className='text-sm text-neutral-600'>{description}</div>
+              </div>
+              <div className='p-5'>
+                <div className='flex flex-wrap gap-2 mb-4'>
+                  {tags.map((tag) => <span key={tag} className='rounded-full border px-2 py-0.5 text-xs'>{tag}</span>)}
+                </div>
+                <div className='flex items-center gap-5'>
+                  <a
+                    href={href}
+                    target={isInternal ? undefined : '_blank'}
+                    rel={isInternal ? undefined : 'noreferrer'}
+                    className='inline-flex items-center text-sm font-medium underline underline-offset-4'
+                    onClick={(event) => {
+                      if (!isInternal) return
+                      event.preventDefault()
+                      onNavigate?.(href)
+                    }}
+                  >
+                    <ExternalLink className='h-4 w-4 mr-2' /> Visit project
+                  </a>
+                  {demoVideoHref && (
+                    <a
+                      href={demoVideoHref}
+                      target='_blank'
+                      rel='noreferrer'
+                      className='inline-flex items-center text-sm font-medium underline underline-offset-4'
+                    >
+                      <Play className='h-4 w-4 mr-2' /> Demo Video
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )
+      })}
+    </div>
+  )
+}
 
 export default function Portfolio({ onNavigate }) {
   return (
@@ -197,48 +291,16 @@ export default function Portfolio({ onNavigate }) {
 
       {/* PROJECTS */}
       <Section id='projects' title='Working Samples' icon={<Smartphone className='h-5 w-5' />}>
-        <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-6'>
-          {PROJECTS.map((p) => (
-            <motion.div key={p.title} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
-              <div className='h-full rounded-3xl border bg-white hover:shadow-lg transition-shadow'>
-                <div className='p-5 border-b'>
-                  <div className='flex items-center gap-2 text-lg font-semibold'>{p.icon}<span>{p.title}</span></div>
-                  <div className='text-sm text-neutral-600'>{p.description}</div>
-                </div>
-                <div className='p-5'>
-                  <div className='flex flex-wrap gap-2 mb-4'>
-                    {p.tags.map((t) => <span key={t} className='rounded-full border px-2 py-0.5 text-xs'>{t}</span>)}
-                  </div>
-                  <div className='flex items-center gap-5'>
-                    <a
-                      href={p.href}
-                      target={p.href.startsWith('/') ? undefined : '_blank'}
-                      rel={p.href.startsWith('/') ? undefined : 'noreferrer'}
-                      className='inline-flex items-center text-sm font-medium underline underline-offset-4'
-                      onClick={(event) => {
-                        if (!p.href.startsWith('/')) return
-                        event.preventDefault()
-                        onNavigate?.(p.href)
-                      }}
-                    >
-                      <ExternalLink className='h-4 w-4 mr-2' /> Visit project
-                    </a>
-                    {p.demoVideoHref && (
-                      <a
-                        href={p.demoVideoHref}
-                        target='_blank'
-                        rel='noreferrer'
-                        className='inline-flex items-center text-sm font-medium underline underline-offset-4'
-                      >
-                        <Play className='h-4 w-4 mr-2' /> Demo Video
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <ProjectGrid projects={PROJECTS} onNavigate={onNavigate} />
+      </Section>
+
+      <Section
+        id='3d-skills-samples'
+        title='3D Skills Samples'
+        icon={<Boxes className='h-5 w-5' />}
+        description='I developed my own suite of 3D skills to reliably generate interactive Three.js worlds across a range of visual styles, from realistic cityscapes to storybook villages and traditional ink-wash scenes.'
+      >
+        <ProjectGrid projects={THREE_D_PROJECTS} />
       </Section>
 
       {/* GPTs */}
